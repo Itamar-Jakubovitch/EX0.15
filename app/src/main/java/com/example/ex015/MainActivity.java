@@ -50,4 +50,44 @@ public class MainActivity extends AppCompatActivity {
         menu.add(0, 7, 6, "Reset");
         return true;
     }
+    /**
+     * Handles arithmetic and background color actions from the options menu.
+     *
+     * @param item selected menu item
+     * @return true if handled
+     */
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == 5) {
+            mainLayout.setBackgroundColor(Color.RED);
+            return true;
+        }
+        if (id == 6) {
+            mainLayout.setBackgroundColor(Color.BLUE);
+            return true;
+        }
+        if (id == 7) {
+            mainLayout.setBackgroundColor(Color.WHITE);
+            return true;
+        }
+
+        double a = Double.parseDouble(etNum1.getText().toString());
+        double b = Double.parseDouble(etNum2.getText().toString());
+        double r = 0;
+
+        if (id == 1) r = a + b;
+        else if (id == 2) r = a - b;
+        else if (id == 3) r = a * b;
+        else if (id == 4) {
+            if (b == 0) {
+                tvResult.setText("Err");
+                return true;
+            }
+            r = a / b;
+        }
+
+        tvResult.setText("" + r);
+        return true;
+    }
 }
